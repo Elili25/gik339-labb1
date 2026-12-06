@@ -65,10 +65,10 @@ add(5, 10) ger värdet 15, som kan sparas i en variabel eller skrivas ut.
 /* Uppgift 4 */
 
 const add = (num1, num2) => {
-console.log(num1 == 0);
-console.log(num2 === '0');
-console.log(num2 === 0);
-console.log(num1 == NaN);
+console.log(num1 == 0); // true
+console.log(num2 === '0'); // false, eftersom num2 är en number och '0' är en string
+console.log(num2 === 0); // true, eftersom num2 är en number och 0 är en number
+console.log(num1 == NaN); // false, eftersom num1 är 0 och NaN är inte lika med något värde, inte ens sig själv
 
 console.log(num1 ? "truthy" : "falsy");
 
@@ -88,23 +88,22 @@ console.log("Båda värdena ska vara siffror")
 
 console.log(add(5, 10));
 
-/* Reflekttion
+/* Reflektion
 
-1. En ternary operator är ett kortare sätt att skriva en if-sats. 
-? värde om sant : värde om falskt
+1. En ternary operator är den enda JS operatorn som tar tre operander. den har ett condition följt av frågetecken och sedan uttrycken truthy och falsy.
+Den är ett kortare alternativ till att skriva en if else sats. och kan se ut typ såhär: ? värde som är sant ; värde som är falskt
+Man använder en ternary operator när man vill välja mellan två värden och direkt tilldela en variabel eller returnera ett resultat på en kort rad.
+Vill man vara lite mer flexibel kan en if-sats passa sig då den kan innehålla flera villkor.
 
-Den kan användas om man vill välja mellan ett av två värden beroende på ett villkor.
+2. === i javascript kallas för strict equality ooperator och tittar på om två operands är lika, då returneras bool resultatet.
+== kallas för equality i javascript och kollar om två operands är lika och returnerar då bool resultatet. 
+Och då tänker man, det är samma sak? Men det är det inte! === tycker att alltid ska säga att operands av olika typer är olika,
+medan == försöker konvertera operands till samma typ innan den jämför dem.
 
-En if-sats är mer flexibel och kan hantera flera villkor och olika typer av logik.
+3. !== null och !== undefined används i ifsatsen för att kontrollera att variabeln inte är null och heller inte undefiend.
+typeof operatorn används returnerar en string som indikerar typen av operandens värde, info enligt MDN, och används här för att kontrollera att variabeln är av typen number.
+Om villkoren inte har uppfyllts kommer ett felmeddelande att skrivas ut i console.log som meddelar att båda värdena måste vara siffror.
 
-2. == jämför bara värdena och omvandlar typerna innan jämförelsen, medan === jämför både värdena och typerna.
-=== används när man vill säkerställa att både värdet och typen är exakt samma, medan == kan leda till oväntade resultat på grund av typomvandling.
-
-3. !== nul och !== undefined används för att kontrollera att en variabel inte är null eller undefined.
-
-typeof === 'number' används för att kontrollera att en variabel är av typen number.
-
-om villkoren inte uppfylls, returneras ett meddelande som säger att båda värdena ska vara siffror.
 */
 
 /* Uppgift 5 */
@@ -113,52 +112,45 @@ const num1 = 0;
 let arg1;
 let sum = false;
 
-console.log(add(sum, 1)); //undefined
-console.log(add("0", 3)); //undefined
-console.log(add(3, "num1")); //undefined
+console.log(add(sum, 1)); // false + 1 = undefined
+console.log(add("0", 3)); //string + 3 = undefined samma som med "num1" nedan, men här är det en string som skickas in istället för en variabel
+console.log(add(3, "num1")); //3 + num1 skriver som string med hartassar = undefined, Inuti funktionen blir det dock ett felmeddelande först pga båda är inte siffror
 console.log(add(-5, num1)); //-5
-console.log(add(arg1, 7)); //undefined
-console.log(add()); //undefined
-console.log(add(1, 1)); //2
-console.log(add(8, NaN)); //NaN
-console.log(num1); //0
+console.log(add(arg1, 7)); //arg1 + 7 = undefined
+console.log(add()); //inget argument = undefined
+console.log(add(1, 1)); // 1+1 = 2
+console.log(num1, sum); //0, false
 
 /* Reflektion
 
-1. En parameter är namnet som står i funktionens parenteser när den skapas, t.ex. num1 och num2 i add.
+1. 
 
-Den fungerar som placeholder för ett värde som skickas in när funktionen anropas.
+Parameter: En parameter är namnet på placeholdern i en funktionsdeklaration. 
+Variabel: En variabel lagrar ett värde som kan användas och ändras inne i koden och brukar oftast deklareras med let eller const.
+Argument: Ett argument är det verkliga värdet som skickas in via ett anrop till en funktion.
 
-En variabel är en namngiven plats i minnet där man sparar ett värde, t.ex. const num1 = 0 eller let sum = false.
+Om en parameter är typ x,y så är ett argument 5,10 och en variabel kan vara x = 5, y = 10.
 
-Argumentet är det faktiska värdet som skickas in i funktionen när den anropas, t.ex. add(5, 10) där 5 och 10 är argumenten.
+2. I sista raden i koden skrivs värdena för variablerna num1 och sum ut, vilket blir 0 och false.
 
-2. Sista raden skriver ut 0. Variabeln num1 utanför funktionen och parametern num1 i funktionen har samma namn men är olika variabler. 
+num1 har värdet 0 då det är default värdet, alltså variabeln jag tilldelat num1 tidigare.
+sum = false har jag också tilldelat tidigare, och det är därför den har värdet false. 
 
-Parametern finns bara inne i funktionen, så när add körs används parameterns värde och variabeln num1 utanför påverkas aldrig.
+Detta enligt instruktion, därför blir detta output.
 
 3. 
 
-add(-5, num1)
+Här är vad som händer steg för steg i exemplet -5 + 0 (vi tilldelade num1 värdet 0 tidigare):
 
-Variabeln num1 har värdet 0 så anropet blir att lägga ihop -5 och 0.
-Parametern num1 får värdet -5 och num2 får värdet 0.
-num1 == 0 -> -5 == 0 -> false
-num2 === '0' -> 0 === '0' -> false, pga olika typer
-num2 === 0 -> 0 === 0 -> true
-num1 == nan -> false eftersom NaN är inte lika med något, inte ens sig själv.
-Ternary: -5 är truthy så "truthy" skrivs ut
-if-satsen: ingen parameter är null eller undefined och båda är av typen number, så den släpps igenom. 
-Funktionen returnerar -5 + 0 = -5.
+function add(argument) anropas och returnerar ,låt säga, x + y,
 
+i dethär fallet, (-5 + 0) 
 
-övriga: 
-console.log(add(sum, 1)); //undefined : Variabeln sum har värdet false, så anropet blir add(false, 1). false är en boolean och inte number, så if-satsen släpps inte igenom och funktionen returnerar undefined.
-console.log(add("0", 3)); //undefined : "0" är en string och inte number, så if-satsen släpps inte igenom och funktionen returnerar undefined.
-console.log(add(3, "num1")); //undefined : "num1" står inom citattecken och är därför en sträng, inte variabeln num1. Villkoret blir falskt och funktionen returnerar undefined.
-console.log(add(arg1, 7)); //undefined : Variabeln arg1 har inget värde och är undefined, så anropet blir add(undefined, 7). Villkoret blir falskt och funktionen returnerar undefined.
-console.log(add()); //undefined : Inga argument skickas in, så båda parametrarna blir undefined. Villkoret blir falskt och funktionen returnerar undefined.
-console.log(add(1, 1)); //2 : Båda argumenten är tal, så if-satsen släpps igenom och funktionen returnerar 1 + 1 = 2.
-console.log(add(8, NaN)); //NaN : typeof NaN är "number", så if-satsen släpps igenom. 8 + NaN blir NaN.
+Den kontrolleras först med num1 !== null && num2 !== undefined, vilket är sant, och 0 är inte undefined så allt blir sant.
+Och likadant åt andra hållet, num2 !== null && num1 !== undefined, vilket också är sant.
+
+sedan kollar den typeof num1 === 'number' && typeof num2 === 'number', vilket också är sant då båda är av typen number.
+
+Då alla kontroller stämmer går if-satsen igenom och därför returneras -5.
 
 */

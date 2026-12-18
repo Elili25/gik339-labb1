@@ -5,6 +5,7 @@ console.log("Före blocket");
 console.log(typeof birthYear);
 console.log(typeof pet);
 
+//start på blocket
 {
   const birthYear = 1996;
   let currentYear = 2026;

@@ -1,17 +1,61 @@
-!   <!DOCTYPE html>
+! <!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-</head>
-<body>
-    
-<!-- Lägger jag in console.log här kommer den att köras innan script.js har laddats in och variablerna är definierade. -->
-    
-<!-- Med defer kan webbläsaren upptäcka script tagen direkt när sidan har laddats och ladda ner det i bakgrunden.  -->    
 
-    <script src="script.js"></script>
+    <!-- Med defer laddas script-filen ner i bakgrunden och körs först när HTML-dokumentet har lästs in. -->
+    <script src="script.js" defer></script>
+  </head>
 
-</body>
+  <body>
+    <!-- 
+Vad händer vid olika placeringar?
+
+Efter att ha undersökt de olika utfallen som kan uppstå när script-taggen placeras
+på olika ställen i HTML filen har jag beslutat att det bästa stället att placera
+skript-taggen är i head med defer. Detta efter att ha testat flera olika placeringar
+med följande utfall:
+
+1. Placering i <head> utan defer: Inläsningen av HTML sidan pausas med skriptet
+hämtas och körs, vilket gör att webbläsaren inte kan fortsätta läsa HTML-dokumentet
+förän skriptet körts, detta gör inläsningen långsammare vilket inte är user-friendly.
+
+2. Placering längst ner i <body>: HTML-elemenen ovanför script-taggen har redan
+lästs in när skriptet körs. Med denna inläsningen kan skriptet direkt hitta
+DOM-Elementen så det är en bra och acceptabel lösning på så vis. Här behövs inte defer.
+
+Det kan dock leda till problem om webbläsaren inte hittar script-filen förän den har
+läst in koden ovanför, om HTML dokumentet är stort kan det innebära att nedladdningen
+av skriptet börjar senare än det borde.
+
+
+3. Placering i <head> med defer: Skriptet laddas parallellt med HTML inläsning
+och körs efter att HTML lästs in, detta är i min mening den mest effektiva lösningen.
+
+Anledningen till att jag kommit till denna slutsatsen är just över hur processen sker,
+>webbläsaren hittar skriptet>den laddar skriptet i bakgrunden
+>samtidigt byggs sidan>när dokumentet lästs in körs skriptet direkt.
+
+Mer om defer:
+
+Fördelar med defer är att det som tidigare nämnt, startar en parallell nedladdning
+samtidigt som webbläsaren läser in HTML. Detta gör att webbläsaren inte behöver pausa
+inläsningen av HTML dokumentet när skriptet laddas ner.
+
+JavaScriptet körs först när dokumentet (HTML), har lästs in, därför kan man komma åt HTML
+utan att behöva vänta manuellt.
+
+Ordningen bibehålls om man har flera script-filer med defers så att de körs i rätt ordning
+de står i inuti HTML dokumentet.
+
+En begränsing kan  vara att man måste vänta på HTML-parsing, och det kanske inte passar
+i alla lägen, ibland kan det vara bättre att köra lösning nr 2.
+
+Defer har heller ingen effekt på in-line scripts, men fungerar på externa scripts.
+   
+  
+-->
+  </body>
 </html>

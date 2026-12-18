@@ -1,44 +1,103 @@
-const birthYear = 1996;
-let currentYear = 2026;
+/* Uppgift 2 */
 
-let age = currentYear - birthYear;
+// Test före blocket
+console.log("Före blocket");
+console.log(typeof birthYear);
+console.log(typeof pet);
 
-let name = "Liz";
-var pet = "dog";
+{
+  const birthYear = 1996;
+  let currentYear = 2026;
 
-var pettreat = "biscuit";
+  let age = currentYear - birthYear;
 
-let dog = true;
-let cat = false;
+  let name = "Liz";
+  var pet = "dog";
 
-if (dog) {
+  var pettreat = "biscuit";
+
+  let dog = true;
+  let cat = false;
+
+  if (dog) {
     pettreat = "bone";
-} else if (cat){
+  } else if (cat) {
     pettreat = "catnip";
+  }
+
+  console.log(
+    "Hello, my name is " +
+      name +
+      ". I am " +
+      age +
+      " years old. I have a " +
+      pet +
+      " and I give it a " +
+      pettreat +
+      ".",
+  );
+  /* Här skriver console ut informationen om att vi har en hund som vi ger ett ben, den går efter vad jag definerat */
+
+  dog = false;
+  cat = true;
+
+  pet = "cat";
+
+  console.log(
+    "Hello, my name is " +
+      name +
+      ". I am " +
+      age +
+      " years old. I have a " +
+      pet +
+      " and I give it a " +
+      pettreat +
+      ".",
+  );
+  /* Skriver vi console .log här kommer vi att ge katten ett ben då vi har definerat cat som true men inte kört if igen för pettreat */
+
+  if (dog) {
+    pettreat = "bone";
+  } else if (cat) {
+    pettreat = "catnip";
+  }
+
+  console.log(
+    "Hello, my name is " +
+      name +
+      ". I am " +
+      age +
+      " years old. I have a " +
+      pet +
+      " and I give it a " +
+      pettreat +
+      ".",
+  );
+
+  /* Här skriver console ut informationen om att vi har en katt som vi ger kattmynta då vi kört if igen */
+
+  //test inuti block
+  console.log("Inuti blocket:");
+  console.log(typeof birthYear, birthYear);
+  console.log(typeof name, name);
+  console.log(typeof pet, pet);
+  console.log(pettreat);
+
+  //slutsats, allt syns i scope, valde att visa typeof och värdet för att checka av detta
 }
 
-console.log("Hello, my name is " + name + ". I am " + age + " years old. I have a " + pet + " and I give it a " + pettreat + ".");
-/* Här skriver console ut informationen om att vi har en hund som vi ger ett ben, den går efter vad jag definerat */
+// Slut på block
 
-dog = false;
-cat = true;
+//Test efter block
 
-pet = "cat";
-
-console.log("Hello, my name is " + name + ". I am " + age + " years old. I have a " + pet + " and I give it a " + pettreat + ".");
-/* Skriver vi console .log här kommer vi att ge katten ett ben då vi har definerat cat som true men inte kört if igen för pettreat */
-
-
-if (dog) {
-    pettreat = "bone";
-} else if (cat){
-    pettreat = "catnip";
-}
-
-console.log("Hello, my name is " + name + ". I am " + age + " years old. I have a " + pet + " and I give it a " + pettreat + ".");
-/* Här skriver console ut informationen om att vi har en katt som vi ger kattmynta då vi kört if igen */
-
-
+//birthYear och name är inte tillgängliga utanför blocket eftersom
+//const och let har blockscope, typeof returnerar därför "undefined".
+//pet och pettreat är däremot tillgängliga eftersom de deklarerats med var.
+console.log("Efter blocket:");
+console.log(typeof birthYear);
+console.log(typeof name);
+console.log(typeof pet);
+console.log(pettreat);
 
 /* Uppgift 3 */
 
@@ -65,25 +124,25 @@ add(5, 10) ger värdet 15, som kan sparas i en variabel eller skrivas ut.
 /* Uppgift 4 */
 
 const add = (num1, num2) => {
-console.log(num1 == 0); // true
-console.log(num2 === '0'); // false, eftersom num2 är en number och '0' är en string
-console.log(num2 === 0); // true, eftersom num2 är en number och 0 är en number
-console.log(num1 == NaN); // false, eftersom num1 är 0 och NaN är inte lika med något värde, inte ens sig själv
+  console.log(num1 == 0); // true
+  console.log(num2 === "0"); // false, eftersom num2 är en number och '0' är en string
+  console.log(num2 === 0); // true, eftersom num2 är en number och 0 är en number
+  console.log(num1 == NaN); // false, eftersom num1 är 0 och NaN är inte lika med något värde, inte ens sig själv
 
-console.log(num1 ? "truthy" : "falsy");
+  console.log(num1 ? "truthy" : "falsy");
 
-if (
-(num1 !== null && num2 !== undefined) && 
-(num2 !== null && num1 !== undefined) &&
-(typeof num1 === 'number' && typeof num2 === 'number') 
-)
-{
+  if (
+    num1 !== null &&
+    num2 !== undefined &&
+    num2 !== null &&
+    num1 !== undefined &&
+    typeof num1 === "number" &&
+    typeof num2 === "number"
+  ) {
     return num1 + num2;
-}
-else 
-{
-console.log("Båda värdena ska vara siffror")
-}
+  } else {
+    console.log("Båda värdena ska vara siffror");
+  }
 };
 
 console.log(add(5, 10));
@@ -112,14 +171,16 @@ const num1 = 0;
 let arg1;
 let sum = false;
 
-console.log(add(sum, 1)); // false + 1 = undefined
-console.log(add("0", 3)); //string + 3 = undefined samma som med "num1" nedan, men här är det en string som skickas in istället för en variabel
-console.log(add(3, "num1")); //3 + num1 skriver som string med hartassar = undefined, Inuti funktionen blir det dock ett felmeddelande först pga båda är inte siffror
-console.log(add(-5, num1)); //-5
-console.log(add(arg1, 7)); //arg1 + 7 = undefined
-console.log(add()); //inget argument = undefined
-console.log(add(1, 1)); // 1+1 = 2
-console.log(num1, sum); //0, false
+console.log("sum, 1", add(sum, 1)); // false + 1 = undefined
+console.log("0 as string, 3", add("0", 3)); //string + 3 = undefined samma som med "num1" nedan, men här är det en string som skickas in istället för en variabel
+console.log("3, num1 as string", add(3, "num1")); //3 + num1 skriver som string med hartassar = undefined, Inuti funktionen blir det dock ett felmeddelande först pga båda är inte siffror
+console.log("-5, num1", add(-5, num1)); //-5
+console.log("arg1, 7", add(arg1, 7)); //arg1 + 7 = undefined
+console.log("nothing", add()); //inget argument = undefined
+console.log("1,1", add(1, 1)); // 1+1 = 2
+console.log("num1, sum", add(num1, sum)); //0, false
+
+//Varje gång man använder en string får man upp båda ska vara siffror i loggen.
 
 /* Reflektion
 
@@ -133,24 +194,49 @@ Om en parameter är typ x,y så är ett argument 5,10 och en variabel kan vara x
 
 2. I sista raden i koden skrivs värdena för variablerna num1 och sum ut, vilket blir 0 och false.
 
-num1 har värdet 0 då det är default värdet, alltså variabeln jag tilldelat num1 tidigare.
+num1 har värdet 0 då det är variabeln jag tilldelat num1 tidigare.
 sum = false har jag också tilldelat tidigare, och det är därför den har värdet false. 
 
 Detta enligt instruktion, därför blir detta output.
 
-3. 
+3. Reflektion av ett individuellt steg:
 
-Här är vad som händer steg för steg i exemplet -5 + 0 (vi tilldelade num1 värdet 0 tidigare):
+Steg för steg får vi detta i konsolen när add(-5, num1) körs, 
+där den globala variabeln num1 har värdet 0:
 
-function add(argument) anropas och returnerar ,låt säga, x + y,
+Först skickas argumenten -5 och 0 in i funktionen, dessa tilldelas parametrarna
+num1, respektive num2.
 
-i dethär fallet, (-5 + 0) 
+1. num1 == 0 > false
 
-Den kontrolleras först med num1 !== null && num2 !== undefined, vilket är sant, och 0 är inte undefined så allt blir sant.
-Och likadant åt andra hållet, num2 !== null && num1 !== undefined, vilket också är sant.
+Här jämförs värdet -5 med 0. Eftersom de inte har samma värde blir resultatet false.
 
-sedan kollar den typeof num1 === 'number' && typeof num2 === 'number', vilket också är sant då båda är av typen number.
+2. num2 === "0" > false
 
-Då alla kontroller stämmer går if-satsen igenom och därför returneras -5.
+Här jämförs värdet 0 med stringen "0", eftersom vi använder === kontrolleras både
+värde och datatyp, det ena är ett number och det andra är en string.
+
+num2 === 0 > true 
+
+Här är både värdet och datatypen samma, eftersom båda är number och värdet 0.
+
+num1 == NaN > false
+
+NaN betyder Not a Number och är speciellt eftersom det aldrig är lika med något värde,
+inte ens sig själv.
+
+Ternary-operator > truthy
+
+Här kontrolleras om num1 är ett truthy eller falsy värde. Eftersom num1 har värdet
+-5 räknas det som truthy. Även negativa tal räknas som truthy i JS.
+
+Output > -5
+
+Funktionen kontrollerar därefter om båda argumenten är giltiga nummer, eftersom
+-5 och 0 båda är av rätt typ (number) uppfylls villkoren. Funktionen returnerar
+därför summan av -5 + 0 vilket blir -5.
+
+Vi ser tydligt i detta exempel skillnaden mellan equality operator == och strict equality operator ===, 
+hur JS hanterar de olika värdetyperna, och hur truthy och falsy fungerar.
 
 */
